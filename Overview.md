@@ -18,3 +18,4 @@ The push notifications are not displayed within the website area of a browser, b
 
 An external push service is connected between the browser at client side and the message provider's server. The push service is responsible for delivering messages from the server to the respective users. When requesting information about the subscription from the Web Push API, the public part of a key is passed. With the help of the private part of this key, the server in turn has to encrypt the messages before sending them.
 
+![WebPush](./images/WebPush.png)
