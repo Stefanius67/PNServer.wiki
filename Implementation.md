@@ -226,19 +226,20 @@ To send push notifications we have to follow the definitions of the web push pro
 
 ### The VAPID header
 
-In order to identify with the push service, the server has to sign some information in JSON format with its private VAPID key and pass it in the header. The push service verifies this and, if successful, forwards the notification to the user. The signature is given in the form of a JSON Web Token (JWT). A signed JWT is nothing more than a string, which consists of three components separated by dots:
+In order to identify with the push service, the server has to sign some information in JSON format with its private VAPID key and pass it in the header. The push service verifies this and, if successful, forwards the notification to the user. The signature is given in the form of a JSON Web Token (JWT). A signed JWT is nothing more than a string, which consists of three components separated by dots.
 
-***JWTInfo . JWTData . Signature***  
-> The first two strings are JSON formatted data, which have to be 'URL safe base64' encoded, the third part contains the encrypted signature.
-
-***JWT Info***  
-> This contains information about the JWT itself and the encryption algorithm used.
-
-***JWT Data***  
-> Contains information about the sender, the recipient (not the final recipient, but the push service!) and how long the message is valid.
-
-***Signature***  
-> The signature is generated from the first two unsigned parts. To do this, they are encrypted with the ES256 algorithm (short for: ECDSA using the P-256 curve and the SHA-256 hash algorithm) using the VAPID key.
+```
+  JWTInfo . JWTData . Signature
+```
+The first two strings are JSON formatted data, which have to be 'URL safe base64' encoded, the third part contains the encrypted signature:
+<dl>
+  <dt><strong>JWT Info</strong></dt>
+  <dd>This contains information about the JWT itself and the encryption algorithm used.</dd>
+  <dt><strong>JWT Data</strong></dt>
+  <dd>Contains information about the sender, the recipient (not the final recipient, but the push service!) and how long the message is valid.</dd>
+  <dt><strong>Signature</strong></dt>
+  <dd>The signature is generated from the first two unsigned parts. To do this, they are encrypted with the ES256 algorithm (short for: ECDSA using the P-256 curve and the SHA-256 hash algorithm) using the VAPID key.</dd>
+</dl>
 
 The push service now validate the JWT by decrypting the signature using the public VAPID key and comparing it with the first two parts.
 The complete JWT (i.e. all three parts separated by a dot) is passed as authorization in the header. In addition, the public VAPID key 'URL safe base64' coded must be transferred in the crypto-key value.
@@ -303,14 +304,13 @@ In order to address the user with a clear notification, this should consist at l
 With the `tag` option, notifications can be grouped for the user. This ensures that only the most recently received notifications with the same indicator are displayed to the user and the user is not "flooded" with a sequence of several messages of the same type. If the `renotify` option is also set, the user will be notified, and the notifications will still be grouped in the display list. If not set, no notification will be displayed.
 The support of the following properties, which can be defined to format the notification or its behaviour, varies widely between the several browsers/platforms and should therefore be used with caution.
 
-##### Image
-URL to a larger image, which is usually displayed below the text. Again, it is difficult to give a rule about size or format.
-
-##### Badge
-URL to a (often monochrome) badge. The badge is used to better classify the sender of the message. So far, this is only supported by a few browsers - most of them display their own icon.
-
-##### Additional actions
-Some browsers allow certain actions to be displayed within the notification so the user can select one of it. The respective javascript code must be defined in the service worker in the 'notificationclick' event. If this functionality is used, an alternative display and handling should always be provided if the browser or the target system does not support this function.
+<dl>
+  <dt><strong>Image</strong></dt>
+  <dd>URL to a larger image, which is usually displayed below the text. Again, it is difficult to give a rule about size or format.</dd>
+  <dt><strong>Badge</strong></dt>
+  <dd>URL to a (often monochrome) badge. The badge is used to better classify the sender of the message. So far, this is only supported by a few browsers - most of them display their own icon.</dd>
+  <dt><strong>Additional actions</strong></dt>
+  <dd>Some browsers allow certain actions to be displayed within the notification so the user can select one of it. The respective javascript code must be defined in the service worker in the 'notificationclick' event. If this functionality is used, an alternative display and handling should always be provided if the browser or the target system does not support this function.
 
 An action is defined by:
 
@@ -321,20 +321,20 @@ An action is defined by:
 | icon	   | [optional] URL to an icon assigned to the action. |
 
 The count of actions that can be displayed within a notification vary as well. An interesting article on this topic can be found at https://developers.google.com/web/updates/2016/01/notification-actions.
-
-##### Timestamp
-This allows you to set the time when the message was generated. If this option is not set, the time at which the message arrived at the user is set.
-
-##### Require Interaction
-This property specifies that user interaction is required for the notification. The popup is usually displayed immediately and disappears after a certain time. If this option is activated, the popup remains until the user answers. This property should be used carefully (for very important or security issues only) as the user may find it annoying and may block the notifications permanently.
-
-##### Silent
-No sound is played or vibration is triggered.
-##### Vibrate
+  </dd>
+  <dt><strong>Timestamp</strong></dt>
+  <dd>This allows you to set the time when the message was generated. If this option is not set, the time at which the message arrived at the user is set.</dd>
+  <dt><strong>Require Interaction</strong></dt>
+  <dd>This property specifies that user interaction is required for the notification. The popup is usually displayed immediately and disappears after a certain time. If this option is activated, the popup remains until the user answers. This property should be used carefully (for very important or security issues only) as the user may find it annoying and may block the notifications permanently.</dd>
+  <dt><strong>Silent</strong></dt>
+  <dd>No sound is played or vibration is triggered.</dd>
+  <dt><strong>Vibrate</strong></dt>
+  <dd>
 A vibration pattern to run with the display of the notification. A vibration pattern must be an array with at least one member. The values are times in milliseconds where the even indices (0, 2, 4, etc.) indicate how long to vibrate and the odd indices indicate how long to pause. For example, [300, 100, 400] would vibrate 300ms, pause 100ms, then vibrate 400ms.
-
-##### Sound
-URL to a sound file. So far I have not found a browser that supports this.
+  </dd>
+  <dt><strong>Sound</strong></dt>
+  <dd>URL to a sound file. So far I have not found a browser that supports this.</dd>
+</dl>
 
 #### Extend the 'push' event listener in the service-worker
 
