@@ -8,7 +8,7 @@
      * [Receive and save subscriptions on the server](./Implementation#receive-and-save-subscriptions-on-the-server)
      * [Create and send notifications](./Implementation#create-and-send-notifications)
    * [Appendix](./Appendix)
-     * [How long is a Subscription valid?](./Appendix#how-long-is-a-subscription valid)
+     * [How long is a Subscription valid](./Appendix#how-long-is-a-subscription valid)
      * [Standardbrowser settings to display notifications](./Appendix#standardbrowser-settings-to-display-notifications)
      * [Debugging and testing the service-workers](./Appendix#debugging-and-testing-the-service-workers)
 
