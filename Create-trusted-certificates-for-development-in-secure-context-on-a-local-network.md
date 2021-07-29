@@ -8,7 +8,7 @@ Since many browsers nowadays require a secure context to use some APIs (such as 
 
 But, normally, the web server cannot be reached from outside within a development environment (regardless of whether it is a single workstation or a local network). Thus there is no possibility for 'real' certification authorities (CAs) to verify a internal test-domain (i.E.  'mysite.dev', '127.0.0.1', localhost, ...).
 
-This is where the 'mkcert' tool comes in! It is a simple, zero-config tool that creates and installs a local CA in the system root store, and generates locally-trusted certificates. In view of the numerous web server systems that are used in the development, the tool cannot take care about the task of configuring the server to use the certificates. 
+This is where the 'mkcert' tool comes in! It is a simple, zero-config tool that creates and installs a local CA in the system root store, and generates locally-trusted certificates. In view of the numerous web server systems that are used in the development, the tool cannot take care about the task of configuring the server to use the certificates - this article explains the configuration steps for an Apache web server.
 
 ## Configure your local webserver for HTTPS access
 The configuration on the web server takes place in three steps:
