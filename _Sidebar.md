@@ -1,5 +1,5 @@
  * [Home](./Home)
- * [HTTPS access for local webserver](./Create-trusted-certificates-for-development-in-secure-context-on-a-local-network)
+ * [HTTPS access for a local webserver](./Create-trusted-certificates-for-development-in-secure-context-on-a-local-network)
    * [Why a locally-trusted certificates](./Create-trusted-certificates-for-development-in-secure-context-on-a-local-network#why-can-it-be-necessary-to-use-locally-trusted-certificates)
    * [Configure your local webserver](./Create-trusted-certificates-for-development-in-secure-context-on-a-local-network#configure-your-local-webserver-for-https-access)
    * [Configure clients](./Create-trusted-certificates-for-development-in-secure-context-on-a-local-network#configure-clients-in-the-local-network-to-access-server-via-https)
